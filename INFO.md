@@ -48,8 +48,16 @@ Necesidades :
 
 ##DESIGN
 
+Estilo Arquitectónico (Macro): 
+Cliente-Servidor (3 capas lógicas) desplegado como Monolito Modular en un único nodo en Oracle Cloud Infrastructure (OCI). [PROVISIONAL]
 
+Arquitectura Interna (Frontend - Angular): 
+Basada en Componentes (Component-Based) con separación en capas mediante Servicios e Inyección de Dependencias, organizada por funcionalidades (Feature-based) y protegida por Guards de rol (Miembro, Responsable, Coordinador, Coordinador General).
 
+Stack Tecnologico:
+- FRONTEND : Angular
+- BACKEND : FastAPI (Python)
+- DATABASE : SQLite
 
 ##DEVELOPMENT
 
