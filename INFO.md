@@ -1,9 +1,9 @@
-#WEB APP APPLICATION - RUA
+# WEB APP APPLICATION - RUA
 Objective : Develop an enviroment to help leaders of each area to manage its members more efficiently.
 
 This web app application - It is not completely following a unique methodology of software development. We are mixing Scrum + Waterfall to develop this system.
 
-##PLANIFICATION
+## PLANIFICATION
 
 Areas : 
 - Proyectos
@@ -46,7 +46,7 @@ Necesidades :
 
 - Considera una pestaña de PANEL (Informacion general) , ACTIVIDADES (Cuenta con un aparatado de Tareas) [AGREGADO]
 
-##DESIGN
+## DESIGN
 
 Estilo Arquitectónico (Macro): 
 Cliente-Servidor (3 capas lógicas) desplegado como Monolito Modular en un único nodo en Oracle Cloud Infrastructure (OCI). [PROVISIONAL]
@@ -59,19 +59,124 @@ Stack Tecnologico:
 - BACKEND : FastAPI (Python)
 - DATABASE : SQLite
 
-##DEVELOPMENT
+Diseño de Datos (PostgreSQL):
+
+Diagrama Entidad-Relación (ERD)
+
+```mermaid
+erDiagram
+    Areas ||--o{ Usuario : "pertenece a"
+    Cargo ||--o{ Usuario : "tiene"
+    Estado ||--o{ Usuario : "estado actual"
+    Areas ||--o{ Actividades : "organiza (opcional)"
+    Tipo_actividad ||--o{ Actividades : "clasifica"
+    Tipo_actividad ||--o{ Sub_Actividades : "clasifica (opcional)"
+    Actividades ||--o{ Sub_Actividades : "se divide en"
+    Actividades ||--o{ Responsables : "asignado a"
+    Usuario ||--o{ Responsables : "es responsable de"
+    Actividades ||--o{ Participacion : "registra"
+    Sub_Actividades ||--o{ Participacion : "registra (opcional)"
+    Usuario ||--o{ Participacion : "participa en"
+    Usuario ||--o{ Horas_Independientes : "recibe"
+
+    Areas {
+        int id_area PK
+        varchar nombre UK
+    }
+
+    Cargo {
+        int id_cargo PK
+        varchar nombre UK
+        int nivel_jerarquia
+    }
+
+    Estado {
+        int id_estado PK
+        varchar nombre UK
+    }
+
+    Usuario {
+        int id_usuario PK
+        varchar nombre
+        varchar apellido
+        varchar correo UK
+        varchar password_hash
+        date fecha_inscripcion
+        int id_area FK "Nullable (Coord. General)"
+        int id_cargo FK
+        int id_estado FK
+    }
+
+    Tipo_actividad {
+        int id_tipo_actividad PK
+        varchar nombre UK
+    }
+
+    Actividades {
+        int id_actividad PK
+        varchar nombre
+        text descripcion
+        timestamp fecha_inicio
+        timestamp fecha_fin
+        int participantes_necesarios "Nullable"
+        numeric horas
+        varchar enlace_o_lugar "Nullable"
+        enum estado "PROGRAMADA | EN_CURSO | FINALIZADA | CANCELADA"
+        int id_tipo_actividad FK
+        int id_area FK "Nullable (General)"
+        int creado_por FK
+    }
+
+    Sub_Actividades {
+        int id_sub_actividad PK
+        int id_actividad FK
+        int id_tipo_actividad FK "Nullable"
+        varchar nombre
+        text descripcion
+        timestamp fecha_limite "Nullable"
+        numeric horas
+    }
+
+    Responsables {
+        int id_actividad PK, FK
+        int id_usuario PK, FK
+    }
+
+    Participacion {
+        int id_participacion PK
+        int id_usuario FK
+        int id_actividad FK
+        int id_sub_actividad FK "Nullable"
+        enum estado_asistencia "Completa | Pendiente | Justificada | Inasistencia | Sin participacion"
+        numeric horas_otorgadas
+        int registrado_por FK "Nullable"
+        timestamp registrado_en
+    }
+
+    Horas_Independientes {
+        int id_hora_indep PK
+        int id_usuario FK
+        text motivo_descripcion
+        numeric horas
+        date fecha
+        int aprobado_por FK
+    }
+```
+
+
+## DEVELOPMENT
 
 
 
 
-##TESTING
+## TESTING
 
 
 
 
-##DEPLOYMENT
+## DEPLOYMENT
 
 
 
 
-##MAINTENANCE
+## MAINTENANCE
