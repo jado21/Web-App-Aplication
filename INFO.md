@@ -49,7 +49,7 @@ Necesidades :
 ## DESIGN
 
 Estilo Arquitectónico (Macro): 
-Cliente-Servidor (3 capas lógicas) desplegado como Monolito Modular en un único nodo en Oracle Cloud Infrastructure (OCI). [PROVISIONAL]
+Cliente-Servidor (3 capas lógicas) desplegado como Monolito Modular en un único nodo en NUBE. [PROVISIONAL]
 
 Arquitectura Interna (Frontend - Angular): 
 Basada en Componentes (Component-Based) con separación en capas mediante Servicios e Inyección de Dependencias, organizada por funcionalidades (Feature-based) y protegida por Guards de rol (Miembro, Responsable, Coordinador, Coordinador General).
@@ -57,7 +57,7 @@ Basada en Componentes (Component-Based) con separación en capas mediante Servic
 Stack Tecnologico:
 - FRONTEND : Angular
 - BACKEND : FastAPI (Python)
-- DATABASE : SQLite
+- DATABASE : PostgreSQL
 
 Diseño de Datos (PostgreSQL):
 
@@ -162,7 +162,7 @@ erDiagram
         int aprobado_por FK
     }
 ```
-
+Diseño UX/UI
 
 ## DEVELOPMENT
 
