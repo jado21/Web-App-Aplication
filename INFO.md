@@ -162,7 +162,65 @@ erDiagram
         int aprobado_por FK
     }
 ```
-Diseño UX/UI
+Diseño UX/UI (Frontend)[PENDIENTE]
+
+#### 1. Arquitectura de Información y Mapa de Rutas
+
+##### A. Vistas Públicas y de Acceso
+* **Landing Page / Información (`/rua/home`)**: Barra de navegación superior con información general y botón de acceso (`SIGN IN`) a la derecha.
+* **Pantalla de Inicio de Sesión (`/rua/account`)**: Diseño de pantalla dividida (*split screen*):
+  * Izquierda: Collage visual de fotos representativas de la organización.
+  * Derecha: Logo de RUA + formulario de acceso (correo, contraseña y botón de ingreso).
+* **Recuperación de Contraseña (`/rua/recover`)** *(Recuadro secundario del boceto)*: Flujo para solicitar enlace/restablecimiento de acceso.
+
+##### B. Vistas Privadas (Plantilla Maestra / App Shell)
+Todas las áreas comparten una sola plantilla maestra (*Layout*) con las siguientes rutas:
+* **`/rua/dashboard`**: Panel principal de resumen (KPIs, próximas reuniones/actividades y avisos).
+* **`/rua/calendario`**: Vista de cronograma mensual/semanal con filtros por área.
+* **`/rua/actividades`**: Listado y gestión con **dos pestañas internas**:
+  * *Reuniones y Eventos* (generales, de área y mesa directiva).
+  * *Tareas* (tablón donde los miembros pueden suscribirse con un clic).
+* **`/rua/actividades/:id`**: **Detalle de actividad / Toma de asistencia**. Muestra información, `Sub_Actividades`, lista de `Responsables` y (si el usuario tiene permisos) el panel rápido para pasar lista (`Completa`, `Inasistencia`, `Justificada`, `Pendiente`).
+* **`/rua/perfil`**: **Mi Historial y Horas (Vista del Miembro)**. Resumen personal con:
+  * Total de horas acumuladas (desglosadas por *Reuniones*, *Actividades*, *Tareas* y *Horas Independientes*).
+  * Historial tabular de todas las actividades a las que asistió / fue inscrito, con su estado de asistencia y horas otorgadas.
+* **`/rua/make`**: Formulario de creación de actividades, reuniones y tareas *(acceso restringido por rol)*.
+* **`/rua/miembros`**: Directorio de miembros por área, gestión de `Cargo`/`Estado` y registro de **`Horas_Independientes`** *(solo Coordinadores y Coordinación General)*.
+
+##### C. Áreas de la Organización
+1. Proyectos
+2. Relaciones Públicas
+3. Gestión Integral
+4. Finanzas y Logística
+5. Comunicaciones y Marketing
+6. Coordinación General (transversal)
+
+---
+
+#### 2. Matriz de Roles y Permisos en UI (RBAC)
+
+| Rol | Rutas permitidas | Visibilidad en Menú (Sidebar) | Acciones clave en UI |
+| :--- | :--- | :--- | :--- |
+| **Miembro** | `/dashboard`, `/calendario`, `/actividades`, `/actividades/:id`, `/perfil` | No ve `+ Crear Actividad` ni `Miembros`. | Visualiza, se suscribe a tareas y consulta su historial de horas en `/perfil`. |
+| **Responsable** *(dinámico por evento)* | Igual que Miembro | Igual que Miembro | En `/rua/actividades/:id` **solo del evento asignado**, ve el botón **Pasar asistencia**. |
+| **Coordinador / Subcoordinador de Área** | Todas las anteriores + `/make` + `/miembros` | Sí ve `+ Crear Actividad` y `Miembros`. | Crea actividades/tareas solo para su área (campo *Área* preseleccionado y bloqueado). Pasa asistencia y otorga `Horas_Independientes` a su área. |
+| **Coordinador General / Subcoord. General** | Todas las rutas | Sí ve `+ Crear Actividad` y `Miembros`. | Acceso total: selector de área editable en `/make` (incluye eventos transversales) y gestión de `Cargo`/`Area`/`Estado` en `/miembros`. |
+
+---
+
+#### 3. Estructura del App Shell (Layout Privado)
+* **Sidebar (Barra lateral fija a la izquierda):**
+  * Logo de RUA en la parte superior.
+  * Navegación principal: `Dashboard`, `Calendario`, `Actividades`, `Mi Historial` (`/rua/perfil`), `Miembros` *(oculto para Miembros)*.
+  * Botón de acción destacado: `+ Crear Actividad` *(oculto para Miembros)*.
+  * Zona inferior: Nombre del usuario + etiqueta de rol/área (ej. `Coord. Proyectos`) + `Cerrar sesión`.
+* **Área principal (Derecha):**
+  * Header superior: Título de la pantalla actual + filtros contextuales.
+  * Contenido dinámico: Tarjetas KPI, calendario, tablas o formularios según la ruta activa.
+
+
+Diseño de API (Backend)
+
 
 ## DEVELOPMENT
 
